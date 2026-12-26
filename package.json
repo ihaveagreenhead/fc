@@ -1,0 +1,16 @@
+{
+  "name": "fc-screen",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "福彩网点数据大屏 · 开奖结果与号码频度",
+  "scripts": {
+    "fetch": "node pipeline/fetch.mjs",
+    "sample": "node pipeline/make-sample.mjs",
+    "build:data": "node pipeline/build-data.mjs",
+    "stats": "node pipeline/verify.mjs",
+    "smoke": "node pipeline/smoke.mjs",
+    "sync:assets": "node pipeline/sync-assets.mjs",
+    "serve": "node pipeline/server.mjs"
+  }
+}

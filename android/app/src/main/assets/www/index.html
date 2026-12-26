@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>小橙子福利彩票店数据看板</title>
+    <link rel="icon" href="orange.png" />
+    <link rel="stylesheet" href="styles.css?v=45" />
+  </head>
+  <body>
+    <div id="viewport">
+      <div id="stage">
+        <div id="panelBar" class="panel-bar">
+          <button id="backBtn" class="back-btn" type="button">返回首页</button>
+        </div>
+        <header id="hdr">
+          <div class="hdr-left">
+            <span class="brand"><img class="brand-logo" src="orange.png" alt="" />小橙子福利彩票店</span>
+            <span class="brand-sub">数据看板</span>
+            <span id="gameIdx" class="game-idx"></span>
+          </div>
+          <div class="hdr-mid">
+            <span id="countdown" class="countdown">--:--:--</span>
+          </div>
+          <div class="hdr-right">
+            <button id="refreshBtn" class="refresh-btn" type="button">刷新</button>
+            <span id="syncState" class="badge">--</span>
+            <span id="clock" class="clock">--:--:--</span>
+          </div>
+        </header>
+
+        <nav id="tabs"></nav>
+
+        <main id="board"></main>
+
+        <footer id="ftr">
+    <span id="hint" class="hint">遥控器 ←→ 切换玩法 · 上键聚焦标签/刷新 · 确定</span>
+          <span id="disclaimer" class="disclaimer"
+            >历史开奖数据统计，理论中奖概率不因历史结果改变，不构成投注建议。</span
+          >
+          <span id="source" class="source">数据来源：中国福利彩票官方网站</span>
+        </footer>
+      </div>
+    </div>
+
+    <div id="debug" class="debug hidden"></div>
+
+    <script src="../shared/core.js?v=45"></script>
+    <script src="tools.js?v=45"></script>
+    <script src="data.js?v=45"></script>
+    <script src="app.js?v=45"></script>
+  </body>
+</html>

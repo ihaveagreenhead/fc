@@ -1,0 +1,1489 @@
+/* 福彩数据看板 · 在 1920×1080 设计空间内布局，由 JS 整体缩放适配任意屏幕 */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #e0eaf4;
+  --panel: #e0eaf4;
+  --panel-2: #f2f4f7;
+  --line: #c9d2dc;
+  --text: #111827;
+  --muted: #5b6b7f;
+  --red: #d93a2f;
+  --red-deep: #b03128;
+  --blue: #3579d8;
+  --blue-deep: #26559a;
+  --gold: #a9761a;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #e0eaf4;
+}
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC",
+    sans-serif;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+#viewport {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e0eaf4;
+}
+
+#stage {
+  width: 1920px;
+  height: 1080px;
+  flex: 0 0 auto;
+  transform-origin: center center;
+  background: radial-gradient(1200px 700px at 50% -8%, #e0eaf4 0%, var(--bg) 62%);
+  padding: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ------------------------------------------------------------------ 顶部 */
+
+#hdr {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.hdr-left {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.brand {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+
+.brand-sub {
+  font-size: 22px;
+  color: var(--muted);
+  letter-spacing: 4px;
+}
+
+.game-idx {
+  font-size: 18px;
+  color: var(--muted);
+  margin-left: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hdr-mid {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.countdown {
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+}
+
+.hdr-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.badge {
+  font-size: 18px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 5px 14px;
+  white-space: nowrap;
+}
+
+.badge.warn {
+  color: #a9761a;
+  border-color: #d8c48a;
+  background: rgba(169,118,26,0.08);
+}
+
+.clock {
+  font-size: 38px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+}
+
+/* ------------------------------------------------------------------ 玩法切换 */
+
+#tabs {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tab {
+  font-size: 24px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 22px;
+  padding: 6px 28px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.tab.on {
+  color: #0a1119;
+  background: var(--gold);
+  border-color: var(--gold);
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------------ 主体 */
+
+#board {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  gap: 24px;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 0;
+}
+
+.col-left {
+  width: 840px;
+  flex: 0 0 840px;
+}
+
+.col-right {
+  width: 992px;
+  flex: 0 0 992px;
+}
+
+.card {
+  background: linear-gradient(180deg, var(--panel) 0%, #e0eaf4 100%);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.card-title {
+  font-size: 22px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.card-title em {
+  font-style: normal;
+  font-size: 18px;
+  color: #5b6b7f;
+}
+
+/* ------------------------------------------------------------------ 最新开奖 */
+
+.latest {
+  flex: 0 0 auto;
+}
+
+.latest-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.latest-game {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.latest-code {
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+}
+
+.latest-date {
+  font-size: 22px;
+  color: var(--muted);
+}
+
+.balls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  min-height: 100px;
+}
+
+.ball {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #111827;
+  box-shadow: inset 0 -6px 12px rgba(0, 0, 0, 0.28), 0 4px 14px rgba(0, 0, 0, 0.45);
+  flex: 0 0 auto;
+}
+
+.ball.red {
+  background: radial-gradient(circle at 34% 28%, #ff7a6d, var(--red) 52%, var(--red-deep));
+}
+
+.ball.blue {
+  background: radial-gradient(circle at 34% 28%, #6fa8f5, var(--blue) 52%, var(--blue-deep));
+}
+
+.ball.gold {
+  background: radial-gradient(circle at 34% 28%, #f2cf82, var(--gold) 52%, #9c7320);
+  color: #241a05;
+}
+
+.plus {
+  font-size: 34px;
+  color: var(--muted);
+  padding: 0 4px;
+}
+
+.meta {
+  display: flex;
+  gap: 30px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meta-item label {
+  font-size: 18px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.meta-item b {
+  font-size: 28px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ 近期列表 */
+
+.recent {
+  flex: 1 1 auto;
+}
+
+.recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.recent-row {
+  display: grid;
+  grid-template-columns: 116px 108px 1fr;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  padding: 2px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.recent-row .r-code {
+  font-variant-numeric: tabular-nums;
+  color: #33465c;
+}
+
+.recent-row .r-date {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 19px;
+}
+
+.recent-nums {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.mini {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #111827;
+}
+
+.mini.red {
+  background: var(--red-deep);
+}
+
+.mini.blue {
+  background: var(--blue-deep);
+}
+
+.mini.digit {
+  background: #e8edf3;
+  color: var(--text);
+}
+
+.kl8-nums {
+  font-size: 17px;
+  letter-spacing: 0;
+  color: #33465c;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ 走势折线图 */
+
+.trend {
+  flex: 1 1 auto;
+}
+
+/* 每个位次一张独立图：双色球红球 2 列 × 3 行，蓝球通栏 */
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 466px);
+  gap: 10px 16px;
+}
+
+.chart-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chart-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-title {
+  height: 22px;
+  line-height: 22px;
+  font-size: 17px;
+  color: #6b7a8c;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.chart-title em {
+  font-style: normal;
+  font-size: 15px;
+  color: #5b6b7f;
+}
+
+.chart {
+  display: block;
+}
+
+/* ------------------------------------------------------------------ 底部 */
+
+#ftr {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 4px;
+  font-size: 19px;
+  color: #5b6b7f;
+}
+
+.disclaimer {
+  color: #7a6a55;
+}
+
+.source {
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ 双色球走势表 */
+
+#board.table-mode {
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 上期开奖：压缩成一行，把高度让给走势表 */
+.card.latest-strip {
+  flex: 0 0 76px;
+  height: 76px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 24px;
+  overflow: hidden;
+}
+
+.ls-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.ls-line1 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.ls-line2 {
+  font-size: 15px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ls-game {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.ls-code {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ls-date {
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.ls-balls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.ball-sm {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  font-weight: 700;
+  color: #111827;
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+  box-shadow: inset 0 -4px 8px rgba(0, 0, 0, 0.28);
+}
+
+.ball-sm.red {
+  background: radial-gradient(circle at 34% 28%, #ff7a6d, var(--red) 52%, var(--red-deep));
+}
+
+.ball-sm.blue {
+  background: radial-gradient(circle at 34% 28%, #6fa8f5, var(--blue) 52%, var(--blue-deep));
+}
+
+.ball-sm.gold {
+  background: radial-gradient(circle at 34% 28%, #f2cf82, var(--gold) 52%, #9c7320);
+  color: #241a05;
+}
+
+.ls-stats {
+  display: flex;
+  gap: 28px;
+  white-space: nowrap;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-label {
+  font-size: 15px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.stat-value {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-value em {
+  font-style: normal;
+  color: var(--gold);
+  margin-left: 6px;
+}
+
+.stat-value.gold {
+  color: var(--gold);
+}
+
+/* 奖池作为头条数字，字号略大；一二三等奖保持同一档，避免视觉层级混乱 */
+.stat-value.big {
+  font-size: 24px;
+}
+
+.stat-value.big em {
+  font-size: 24px;
+}
+
+.card.matrix-table {
+  flex: 1 1 auto;
+  padding: 18px 22px;
+  overflow: hidden;
+}
+
+.tbl-canvas {
+  display: block;
+}
+
+/* 快乐8 上期开奖条：20 个号码圆片 */
+.kl8-chips {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.kl8-chip {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #e0904a, #d4762e 55%, #8c4718);
+  color: #111827;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+}
+
+/* ------------------------------------------------------------------ 其它 */
+
+.empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  color: var(--muted);
+}
+
+.debug {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 99;
+  background: #e0eaf4;
+  border: 1px solid #c9d2dc;
+  border-radius: 10px;
+  padding: 16px 20px;
+  font-family: Consolas, monospace;
+  font-size: 17px;
+  line-height: 1.75;
+  color: #111827;
+  white-space: pre-wrap;
+  max-width: 1200px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------------ 兼容层
+   目标电视的系统 WebView 是 Chromium 83，而 flexbox 的 `gap` 属性到
+   Chrome 84 才支持。在 83 上 `gap` 被静默忽略，所有 flex 容器的间距会
+   全部塌掉（实测：上期开奖条右侧四个奖级数字直接挤成一串）。
+
+   这里把相关容器的 gap 归零，改用相邻兄弟 margin —— 该写法在旧内核同样成立。
+   注意：CSS Grid 的 gap 在 Chrome 57+ 已支持，故 .grid / .chart-grid 不受影响，
+   但当前三张表都是 canvas 绘制，没有用到。 */
+
+#stage,
+#hdr .hdr-left,
+#hdr .hdr-mid,
+#hdr .hdr-right,
+#tabs,
+#board,
+.card.latest-strip,
+.ls-left,
+.ls-line1,
+.ls-balls,
+.ls-stats,
+.stat,
+.kl8-chips,
+#ftr {
+  gap: 0;
+}
+
+#stage > * + * {
+  margin-top: 14px;
+}
+
+#hdr .hdr-left > * + *,
+#hdr .hdr-mid > * + *,
+#hdr .hdr-right > * + * {
+  margin-left: 12px;
+}
+
+#tabs > * + * {
+  margin-left: 12px;
+}
+
+#board > * + * {
+  margin-left: 24px;
+}
+
+#board.table-mode > * + * {
+  margin-left: 0;
+  margin-top: 14px;
+}
+
+.card.latest-strip > * + * {
+  margin-left: 24px;
+}
+
+.ls-left > * + * {
+  margin-top: 3px;
+}
+
+.ls-line1 > * + * {
+  margin-left: 12px;
+}
+
+.ls-balls > * + * {
+  margin-left: 9px;
+}
+
+.ls-stats > * + * {
+  margin-left: 28px;
+}
+
+.stat > * + * {
+  margin-top: 2px;
+}
+
+.kl8-chips > * + * {
+  margin-left: 5px;
+}
+
+#ftr > * + * {
+  margin-left: 24px;
+}
+
+/* ------------------------------------------------------------------ 刷新按钮 */
+
+.refresh-btn {
+  font-family: inherit;
+  font-size: 20px;
+  color: #111827;
+  background: #eef1f5;
+  border: 1px solid #c9d2dc;
+  border-radius: 20px;
+  padding: 7px 22px;
+  cursor: pointer;
+  letter-spacing: 2px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.refresh-btn:hover,
+.refresh-btn:focus {
+  background: #e8edf3;
+  border-color: #8fa0b5;
+  outline: none;
+}
+
+.refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* ------------------------------------------------------------------ 首页（面板选择） */
+
+#stage {
+  position: relative;
+}
+
+#stage.mode-home #hdr,
+#stage.mode-home #tabs,
+#stage.mode-home #ftr,
+#stage.mode-single #hdr,
+#stage.mode-single #tabs,
+#stage.mode-single #ftr {
+  display: none;
+}
+
+#stage.mode-home {
+  padding: 40px;
+}
+
+#board.home-board {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.home-title {
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 8px;
+}
+
+.home-title .home-sub {
+  font-size: 34px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 24px;
+  letter-spacing: 6px;
+}
+
+.home-hint {
+  font-size: 22px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  margin: 18px 0 48px;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 560px);
+  gap: 32px;
+}
+
+.home-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 240px;
+  border-radius: 20px;
+  border: 2px solid var(--line);
+  background: linear-gradient(180deg, #e0eaf4 0%, #e0eaf4 100%);
+  color: var(--text);
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.home-tile.sel,
+.home-tile:hover,
+.home-tile:focus {
+  border-color: var(--gold);
+  background: #f7f3e6;
+  outline: none;
+}
+
+.tile-title {
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.tile-desc {
+  font-size: 22px;
+  color: var(--muted);
+  margin-top: 14px;
+}
+
+/* ------------------------------------------------------------------ 单玩法全屏面板 */
+
+#stage.mode-single {
+  padding: 16px;
+  gap: 0;
+}
+
+#board.single-board {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+}
+
+#stage.mode-single .matrix-table {
+  padding: 8px 12px;
+}
+
+.back-btn {
+  display: none;
+  position: absolute;
+  left: 28px;
+  top: 24px;
+  z-index: 20;
+  font-family: inherit;
+  font-size: 20px;
+  letter-spacing: 1px;
+  color: #111827;
+  background: rgba(255,255,255,0.9);
+  border: 1px solid #c9d2dc;
+  border-radius: 20px;
+  padding: 8px 20px;
+  cursor: pointer;
+}
+
+#stage.mode-single .back-btn {
+  display: block;
+}
+
+.back-btn:hover,
+.back-btn:focus {
+  background: #e8edf3;
+  border-color: #8fa0b5;
+  outline: none;
+}
+
+.home-tab {
+  color: var(--gold) !important;
+  border-color: #d8c48a !important;
+}
+
+/* ------------------------------------------------------------------ 单玩法面板：返回栏
+   原先返回按钮悬浮在左上角，会压住表格的「期数」和前三列。
+   改成表格上方一条 32px 的窄栏，表格整体下移，不再遮挡任何数据。 */
+
+#stage.mode-single {
+  padding: 6px;
+}
+
+#stage.mode-single > * + * {
+  margin-top: 0;
+}
+
+.panel-bar {
+  display: none;
+  height: 32px;
+  align-items: center;
+  margin: 0 0 4px;
+}
+
+#stage.mode-single .panel-bar {
+  display: flex;
+}
+
+#stage.mode-single .back-btn {
+  position: static;
+  display: inline-block;
+  font-size: 17px;
+  padding: 3px 16px;
+}
+
+#stage.mode-single .matrix-table {
+  padding: 5px 12px;
+}
+
+/* 综合面板标签栏：遥控器按上键进入焦点模式后的高亮 */
+.tab.focus {
+  background: #f7f3e6;
+  color: #111827;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #a9761a;
+}
+.tab.focus.on {
+  background: var(--gold);
+  color: #0a1119;
+}
+
+/* 首页 6 个入口：3 × 2 */
+.home-grid {
+  grid-template-columns: repeat(6, 1fr);
+  width: 1744px;
+}
+.home-tile {
+  grid-column: span 2;
+}
+.plus.qlc-special {
+  font-size: 20px;
+  letter-spacing: 1px;
+  padding: 0 8px;
+}
+
+/* 品牌：橙子图形 + 小橙子福利彩票店 */
+.brand {
+  display: inline-flex;
+  align-items: center;
+}
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  margin-right: 10px;
+  display: block;
+}
+.home-title {
+  display: flex;
+  align-items: center;
+}
+.home-logo {
+  width: 82px;
+  height: 82px;
+  margin-right: 16px;
+  display: block;
+}
+
+/* 遥控器聚焦刷新按钮 */
+.refresh-btn.focus {
+  background: #f7f3e6;
+  border-color: #a9761a;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #a9761a;
+  outline: none;
+}
+
+/* ------------------------------------------------------------------ 常用工具 */
+#board.tools-board {
+  flex-direction: column;
+  gap: 0;
+}
+.tools-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 8px 14px 6px;
+  box-sizing: border-box;
+}
+.tools-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.tools-title {
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin-right: 22px;
+}
+.tools-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.tools-tabs .tab {
+  font-size: 22px;
+  padding: 5px 16px;
+  margin-right: 10px;
+  margin-bottom: 4px;
+}
+.tool-card {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 20px 10px;
+  display: flex;
+  flex-direction: column;
+}
+.tool-title {
+  flex: 0 0 auto;
+  font-size: 32px;
+  font-weight: 700;
+  color: #111827;
+}
+.tool-sub {
+  flex: 0 0 auto;
+  margin-top: 4px;
+  font-size: 20px;
+  color: var(--muted);
+}
+.tool-table-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.tool-table {
+  border-collapse: collapse;
+  color: #111827;
+}
+.tool-table th,
+.tool-table td {
+  border: 1px solid #b9c9da;
+  text-align: center;
+  vertical-align: middle;
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+.tool-table thead th {
+  background: #eaf1f8;
+  font-weight: 700;
+}
+.tool-table th.rowhead {
+  background: #f7f3e6;
+  font-weight: 700;
+}
+.tool-table td {
+  background: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.tool-note {
+  flex: 0 0 auto;
+  margin-top: 6px;
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.tools-hint {
+  flex: 0 0 auto;
+  margin-top: 6px;
+  text-align: center;
+  font-size: 18px;
+  color: var(--muted);
+}
+.t-ssq {
+  font-size: 18px;
+}
+.t-ssq th,
+.t-ssq td {
+  padding: 4px 6px;
+}
+.t-3d {
+  font-size: 30px;
+}
+.t-3d th,
+.t-3d td {
+  padding: 12px 28px;
+}
+.t-sum {
+  font-size: 21px;
+}
+.t-sum th,
+.t-sum td {
+  padding: 8px 6px;
+}
+.t-kl8 {
+  font-size: 23px;
+}
+.t-kl8 th,
+.t-kl8 td {
+  padding: 7px 8px;
+}
+.t-qlc {
+  font-size: 30px;
+}
+.t-qlc th,
+.t-qlc td {
+  padding: 10px 24px;
+}
+.t-time {
+  font-size: 36px;
+}
+.t-time th,
+.t-time td {
+  padding: 14px 34px;
+}
+
+/* 3D 和值跨度表 */
+.t-sumspan {
+  font-size: 22px;
+}
+.t-sumspan th,
+.t-sumspan td {
+  padding: 6px 5px;
+  line-height: 1.15;
+}
+.t-sumspan td {
+  white-space: normal;
+}
+.t-sumspan td.zero {
+  background: #eef4f9;
+}
+.tool-table th.total,
+.tool-table td.total {
+  background: #f7f3e6;
+  font-weight: 700;
+}
+
+/* 3D 和值跨度：标题、红色外框、奇偶表头、豹子/组三颜色 */
+.tool-title.sumspan-title {
+  color: #d4a017;
+  font-weight: 800;
+  font-size: 34px;
+  letter-spacing: 1px;
+}
+.sumspan-frame {
+  border: 3px solid #c0392b;
+}
+.tool-table.t-sumspan th.hdr-even {
+  background: #dbe9f8;
+}
+.tool-table.t-sumspan th.hdr-odd {
+  background: #f7dfb6;
+}
+.t-sumspan .num-bao {
+  color: #1f5fa8;
+}
+.t-sumspan .num-pair {
+  color: #d32f2f;
+}
+
+/* 3D 和值跨度：标题直接贴在表格上方 */
+.sumspan-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sumspan-title {
+  color: #d4a017;
+  font-weight: 800;
+  font-size: 34px;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+/* 3D 和值跨度：红色外圈（上方 56px 包裹标题，左右/下方 28px 为一半） */
+.sumspan-box {
+  background: #c0392b;
+  padding: 0 28px 28px;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+.sumspan-box .sumspan-title {
+  height: 56px;
+  line-height: 56px;
+  margin: 0;
+  text-align: center;
+  color: #ffd43b;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: transparent;
+}
+.sumspan-box .sumspan-frame {
+  border: none;
+  background: #fff;
+}
+.t-sumspan {
+  font-size: 18px;
+}
+.t-sumspan th,
+.t-sumspan td {
+  padding: 3px 5px;
+  line-height: 1.1;
+}
+.t-sumspan tbody tr {
+  height: 66px;
+}
+
+/* 3D 和值跨度：数据行统一高度（放大字号后的最终值） */
+.t-sumspan {
+  font-size: 20px;
+}
+.t-sumspan tbody tr {
+  height: 72px;
+}
+
+/* 3D 和值跨度：加入注数列/合计行后，数据行（含合计行）统一高度 66px */
+.t-sumspan {
+  font-size: 19px;
+}
+.t-sumspan th,
+.t-sumspan td {
+  padding: 3px 4px;
+  line-height: 1.05;
+}
+.t-sumspan tbody tr {
+  height: 66px;
+}
+
+/* 双色球红/蓝球频度表 */
+.ssq-freq-box {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ssq-freq-meta {
+  font-size: 20px;
+  color: #5b6b7f;
+  margin-bottom: 10px;
+}
+.t-ssq-freq {
+  width: 100%;
+  font-size: 20px;
+}
+.t-ssq-freq th,
+.t-ssq-freq td {
+  padding: 8px 3px;
+}
+.t-ssq-freq th.freq-red {
+  background: #fde6df;
+  color: #b03a30;
+}
+.t-ssq-freq th.freq-blue {
+  background: #dce9f8;
+  color: #1f5fa8;
+}
+.t-ssq-freq th.num-red {
+  color: #b03a30;
+}
+.t-ssq-freq th.num-blue {
+  color: #1f5fa8;
+}
+.t-ssq-freq td {
+  font-weight: 700;
+}
+
+/* 双色球频度柱状图 */
+.freq-chart-row {
+  display: flex;
+  width: 100%;
+  align-items: stretch;
+}
+.freq-chart {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #f8fbfe;
+  border: 1px solid #dbe5ef;
+  border-radius: 8px;
+  padding: 10px 12px 8px;
+  box-sizing: border-box;
+}
+.freq-chart-row > .freq-chart + .freq-chart {
+  margin-left: 22px;
+}
+.freq-chart.freq-red {
+  flex: 2 1 0;
+  border-top: 4px solid #c0392b;
+}
+.freq-chart.freq-blue {
+  flex: 1 1 0;
+  border-top: 4px solid #2c6cb0;
+}
+.freq-head {
+  text-align: center;
+  margin-bottom: 8px;
+}
+.freq-name {
+  font-size: 22px;
+  font-weight: 700;
+}
+.freq-red .freq-name {
+  color: #b03a30;
+}
+.freq-blue .freq-name {
+  color: #1f5fa8;
+}
+.freq-area {
+  height: 400px;
+  border-bottom: 2px solid #9fb3c8;
+}
+.freq-bars {
+  display: flex;
+  height: 100%;
+  align-items: stretch;
+}
+.freq-col {
+  flex: 1 1 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  min-width: 0;
+}
+.freq-count {
+  font-size: 18px;
+  line-height: 1;
+  margin-bottom: 2px;
+  color: #243447;
+  font-weight: 600;
+}
+.freq-bar {
+  width: 24px;
+  border-radius: 4px 4px 0 0;
+}
+.freq-red .freq-bar {
+  background: #d9534f;
+}
+.freq-blue .freq-bar {
+  background: #4a86c5;
+}
+.freq-axis {
+  display: flex;
+  margin-top: 4px;
+}
+.freq-axis span {
+  flex: 1 1 0;
+  text-align: center;
+  font-size: 18px;
+  line-height: 1.2;
+}
+.freq-red .freq-axis span {
+  color: #b03a30;
+}
+.freq-blue .freq-axis span {
+  color: #1f5fa8;
+}
+
+/* 快乐8 八区频度柱状图 */
+.freq-zone-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+.freq-chart.freq-zone {
+  padding: 8px 8px 6px;
+}
+.freq-zone .freq-head {
+  margin-bottom: 4px;
+}
+.freq-zone .freq-name {
+  font-size: 18px;
+}
+.freq-zone .freq-area {
+  height: 210px;
+}
+.freq-zone .freq-count {
+  font-size: 16px;
+}
+.freq-zone .freq-bar {
+  width: 20px;
+  border-radius: 3px 3px 0 0;
+}
+.freq-zone .freq-axis {
+  margin-top: 2px;
+}
+.freq-zone .freq-axis span {
+  font-size: 16px;
+}
+.freq-chart.zone-a {
+  border-top: 4px solid #d9534f;
+}
+.freq-chart.zone-b {
+  border-top: 4px solid #d4a017;
+}
+.freq-chart.zone-c {
+  border-top: 4px solid #4fa06a;
+}
+.freq-chart.zone-d {
+  border-top: 4px solid #8e6bbf;
+}
+.zone-a .freq-bar {
+  background: #d9534f;
+}
+.zone-b .freq-bar {
+  background: #d4a017;
+}
+.zone-c .freq-bar {
+  background: #4fa06a;
+}
+.zone-d .freq-bar {
+  background: #8e6bbf;
+}
+.zone-a .freq-name,
+.zone-a .freq-axis span {
+  color: #b03a30;
+}
+.zone-b .freq-name,
+.zone-b .freq-axis span {
+  color: #9a7200;
+}
+.zone-c .freq-name,
+.zone-c .freq-axis span {
+  color: #2f7d4a;
+}
+.zone-d .freq-name,
+.zone-d .freq-axis span {
+  color: #6d4aa0;
+}
+
+/* 3D 数字频度柱状图 */
+.freq-3d-wrap {
+  width: 72%;
+  max-width: 1300px;
+}
+.freq-3d-row > .freq-chart {
+  flex: 1 1 0;
+}
+.freq-chart.freq-3d {
+  border-top: 4px solid #d97724;
+}
+.freq-3d .freq-name {
+  color: #b95b18;
+}
+.freq-3d .freq-area {
+  height: 460px;
+}
+.freq-3d .freq-count {
+  font-size: 20px;
+}
+.freq-3d .freq-bar {
+  width: 36px;
+  background: #d97724;
+}
+.freq-3d .freq-axis span {
+  font-size: 22px;
+  color: #b95b18;
+}
